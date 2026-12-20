@@ -53,11 +53,19 @@ jobs:
           "$signer" sign --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
             --out "$APK_NAME.apk" app/build/outputs/apk/release/app-release-unsigned.apk
-          "$signer" verify --verbose "$APK_NAME.apk"
+          certificate=$("$signer" verify --print-certs "$APK_NAME.apk")
+          expected="953c502c2b4959b2da7e3d1c684e20e574a8a40435fa112b10a46d2996e6efc8"
+          if ! grep -Fxq "Signer #1 certificate SHA-256 digest: $expected" <<< "$certificate"; then
+            echo "::error::Signing certificate differs from the original OpenBreath beta."
+            exit 1
+          fi
+          sha256sum "$APK_NAME.apk" > "$APK_NAME.apk.sha256"
 
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: ${{ env.APK_NAME }}
-          path: ${{ env.APK_NAME }}.apk
+          path: |
+            ${{ env.APK_NAME }}.apk
+            ${{ env.APK_NAME }}.apk.sha256
           if-no-files-found: error
           retention-days: 14
