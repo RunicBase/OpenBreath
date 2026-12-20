@@ -79,6 +79,7 @@
     <string name="author">Author</string>
     <string name="license">License</string>
     <string name="third_party_licenses">Third-party licenses</string>
+    <string name="github" translatable="false">GitHub</string>
     <string name="author_name" translatable="false">rxbn_kng</string>
     <string name="mit_license" translatable="false">MIT License</string>
     <string name="inhale">Inhale</string>

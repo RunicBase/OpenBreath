@@ -3,6 +3,7 @@ package org.runicbase.openbreath.ui.settings
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,9 +14,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.runicbase.openbreath.R
+
+private const val REPOSITORY_URL = "https://github.com/RunicBase/OpenBreath"
 
 @Composable
 internal fun AboutMenu(
@@ -24,6 +28,7 @@ internal fun AboutMenu(
     onOpenThirdPartyLicenses: () -> Unit
 ) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val versionName = remember(context) { context.appVersionName() }
 
     SubpageHeader(stringResource(R.string.about_openbreath), onBack)
@@ -53,6 +58,17 @@ internal fun AboutMenu(
         icon = R.drawable.ic_document_outline,
         title = stringResource(R.string.third_party_licenses),
         onClick = onOpenThirdPartyLicenses
+    )
+    SettingsListItem(
+        icon = R.drawable.ic_external_link,
+        title = stringResource(R.string.github),
+        onClick = {
+            try {
+                uriHandler.openUri(REPOSITORY_URL)
+            } catch (_: IllegalArgumentException) {
+                Toast.makeText(context, REPOSITORY_URL, Toast.LENGTH_LONG).show()
+            }
+        }
     )
 }
 

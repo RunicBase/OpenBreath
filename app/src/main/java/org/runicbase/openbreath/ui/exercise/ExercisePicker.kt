@@ -207,8 +207,8 @@ private fun ExerciseList(
                     .heightIn(min = 48.dp)
                     .selectable(
                         selected = selected,
-                        role = if (custom) Role.Button else Role.RadioButton,
-                        onClick = { if (custom) onOpenCustomRhythm() else onSelect(exercise) }
+                        role = Role.RadioButton,
+                        onClick = { onSelect(exercise) }
                     )
                     .padding(horizontal = 24.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -234,7 +234,8 @@ private fun ExerciseList(
                 if (custom) {
                     Icon(
                         painter = painterResource(R.drawable.ic_chevron_right),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.customize_rhythm),
+                        modifier = Modifier.clickable(role = Role.Button, onClick = onOpenCustomRhythm),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
