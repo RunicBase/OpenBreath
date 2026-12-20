@@ -43,7 +43,7 @@ android {
             "uk", "it", "es", "nb", "fr",
             "pt-rBR", "ru", "sv", "cs", "da",
             "b+zh+Hans", "ja", "ko", "in",
-            "fi", "hi"
+            "fi", "hi", "vi"
         )
     }
 

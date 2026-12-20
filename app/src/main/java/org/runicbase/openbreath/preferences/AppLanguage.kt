@@ -36,6 +36,7 @@ internal enum class AppLanguage(
     PortugueseBrazil("pt-BR", R.string.language_portuguese_brazil),
     Finnish("fi", R.string.language_finnish),
     Swedish("sv", R.string.language_swedish),
+    Vietnamese("vi", R.string.language_vietnamese),
     Turkish("tr", R.string.language_turkish),
     Russian("ru", R.string.language_russian),
     Ukrainian("uk", R.string.language_ukrainian),

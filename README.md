@@ -31,7 +31,7 @@ To repeat your last exercise, press and hold the app icon and select **Start exe
 
 OpenBreath follows your system language by default. You can choose a different language in **Settings**.
 
-**Supported languages** are Brazilian Portuguese, Czech, Danish, Dutch, English, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Norwegian Bokmål, Polish, Russian, Simplified Chinese, Spanish, Swedish, Turkish, and Ukrainian.
+**Supported languages** are Brazilian Portuguese, Czech, Danish, Dutch, English, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Norwegian Bokmål, Polish, Russian, Simplified Chinese, Spanish, Swedish, Turkish, Ukrainian, and Vietnamese.
 
 Some translations were created with **AI assistance**. Suggestions for improvement are welcome.
 

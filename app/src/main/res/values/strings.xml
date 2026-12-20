@@ -29,6 +29,7 @@
     <string name="language_indonesian" translatable="false">Bahasa Indonesia</string>
     <string name="language_finnish" translatable="false">Suomi</string>
     <string name="language_hindi" translatable="false">हिन्दी</string>
+    <string name="language_vietnamese" translatable="false">Tiếng Việt</string>
     <string name="breathing_exercises">Breathing exercises</string>
     <string name="choose_breathing_exercise">Choose a breathing exercise</string>
     <string name="breathing_exercise_relaxation">Relaxation</string>
