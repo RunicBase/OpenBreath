@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OpenBreath.Starting" parent="Theme.OpenBreath">
+        <item name="android:windowSplashScreenBackground">@color/openbreath_background_top</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_lotus</item>
+    </style>
+</resources>

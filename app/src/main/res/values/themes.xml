@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.OpenBreath" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/openbreath_background_top</item>
+        <item name="android:statusBarColor">@color/openbreath_background_top</item>
+        <item name="android:navigationBarColor">@color/openbreath_background_top</item>
+        <item name="android:windowLightStatusBar">@bool/openbreath_light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/openbreath_light_system_bars</item>
+        <!-- Prevent a black strip at the cutout in fullscreen on Android 10-14. -->
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+
+    <style name="Theme.OpenBreath.Starting" parent="Theme.OpenBreath">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+</resources>

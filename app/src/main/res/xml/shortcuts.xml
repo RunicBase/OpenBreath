@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="start_exercise"
+        android:shortcutShortLabel="@string/shortcut_start_exercise"
+        android:icon="@drawable/ic_shortcut_play">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="org.runicbase.openbreath"
+            android:targetClass="org.runicbase.openbreath.StartExerciseActivity" />
+    </shortcut>
+</shortcuts>

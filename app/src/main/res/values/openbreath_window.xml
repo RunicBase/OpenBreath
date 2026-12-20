@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="openbreath_background_top">#F9F7FF</color>
+    <color name="splash_lotus_color">#6650A4</color>
+    <bool name="openbreath_light_system_bars">true</bool>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lotus_path" translatable="false">M54 72 C39 61 37 46 54 28 C71 46 69 61 54 72 Z
+        M54 72 C38 76 25 64 25 45 C40 46 48 56 54 72
+        M54 72 C70 76 83 64 83 45 C68 46 60 56 54 72</string>
+    <color name="ic_launcher_background">#252035</color>
+    <color name="ic_launcher_foreground">#D0BCFF</color>
+    <item type="mipmap" name="ic_launcher_round">@mipmap/ic_launcher</item>
+</resources>
