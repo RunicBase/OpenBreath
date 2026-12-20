@@ -25,9 +25,12 @@ jobs:
           distribution: temurin
           java-version: '25'
 
+      - name: Install Android SDK packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0"
+
       - name: Build unsigned APK
         run: |
-          sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
           bash gradlew --no-daemon :app:assembleRelease
           version=$(jq -er '.elements[0].versionName' app/build/outputs/apk/release/output-metadata.json)
           if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
