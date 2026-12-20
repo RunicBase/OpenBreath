@@ -13,6 +13,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      apk_name: ${{ steps.build.outputs.apk_name }}
     environment: release
     timeout-minutes: 30
     steps:
@@ -30,6 +32,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0"
 
       - name: Build unsigned APK
+        id: build
         run: |
           bash gradlew --no-daemon :app:assembleRelease
           version=$(jq -er '.elements[0].versionName' app/build/outputs/apk/release/output-metadata.json)
@@ -38,6 +41,7 @@ jobs:
             exit 1
           fi
           echo "APK_NAME=OpenBreath-$version" >> "$GITHUB_ENV"
+          echo "apk_name=OpenBreath-$version" >> "$GITHUB_OUTPUT"
 
       - name: Sign and verify APK
         env:
@@ -62,13 +66,43 @@ jobs:
             echo "::error::Signing certificate differs from the original OpenBreath beta."
             exit 1
           fi
-          sha256sum "$APK_NAME.apk" > "$APK_NAME.apk.sha256"
 
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: ${{ env.APK_NAME }}
-          path: |
-            ${{ env.APK_NAME }}.apk
-            ${{ env.APK_NAME }}.apk.sha256
+          path: ${{ env.APK_NAME }}.apk
           if-no-files-found: error
           retention-days: 14
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: ${{ needs.release.outputs.apk_name }}
+          path: dist
+
+      - name: Publish signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          notes=".github/releases/$GITHUB_REF_NAME.md"
+          args=(--verify-tag --title "OpenBreath $version")
+          if [[ "$version" == *-beta.* ]]; then
+            args+=(--prerelease)
+          fi
+          if [[ -f "$notes" ]]; then
+            args+=(--notes-file "$notes")
+          else
+            args+=(--generate-notes)
+          fi
+          gh release create "$GITHUB_REF_NAME" "dist/OpenBreath-$version.apk" "${args[@]}"

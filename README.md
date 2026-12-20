@@ -17,7 +17,9 @@ A simple Android app for guided breathing exercises, relaxation, and mindfulness
 
 OpenBreath requires **Android 10 or later**.
 
-Once a release is available, download the APK from **Releases** and open it on your device. If prompted, allow your browser or file manager to install apps from this source.
+Open [Releases](https://github.com/RunicBase/OpenBreath/releases), expand **Assets** for the version you want, and download the `.apk` file. Open it on your device and follow the installation prompts.
+
+Beta versions are marked **Pre-release**.
 
 ## ▶️ Usage
 
